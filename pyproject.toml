@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchmark_runner"
+version = "0.2.0"
+description = "Synthetic Dataset Generator Benchmark Pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.25.0",
+    "pydantic>=2.5.0",
+    "click>=8.1.0",
+    "rich>=13.7.0",
+    "pandas>=2.1.0",
+    "numpy>=1.26.0",
+    "pyarrow>=14.0.0",
+    "jinja2>=3.1.2",
+    "plotly>=5.18.0",
+    "scipy>=1.11.0",
+    "datasets>=2.16.0",
+    "openai>=1.0.0",
+    "pyyaml>=6.0.0",
+    "python-dotenv>=1.0.0",
+    "tqdm>=4.66.0",
+    "scikit-learn>=1.4.0",
+    "datasketch>=1.6.0",
+    "anthropic>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+]
+retrieval = [
+    "cohere>=5.0.0",
+]
+train = [
+    "torch>=2.1.0",
+    "transformers>=4.56.2",
+    "peft>=0.13.0",
+    "accelerate>=0.34.0",
+    "datasets>=2.21.0",
+    "trl @ git+https://github.com/huggingface/trl.git@b03d6d25476ceffa7eb4cd483805e52caf894e32",
+    "bitsandbytes>=0.49.2",
+]
+
+[project.scripts]
+benchmark-runner = "benchmark_runner.cli:main"
+decoder-objectives-pilot = "experiments.training_objectives.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["benchmark_runner*", "experiments*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

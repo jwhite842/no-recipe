@@ -1,0 +1,41 @@
+# Example configuration file for benchmark-runner
+
+test_set_path: ./examples/test.jsonl
+target_model: meta-llama/Llama-3.2-1B
+output_dir: ./artifacts
+
+training_sets:
+  - name: toolA
+    path: ./examples/train_toolA.jsonl
+  - name: toolB
+    path: ./examples/train_toolB.jsonl
+
+# Evaluation settings
+max_eval_examples: 100
+seed: 42
+stratify_by: category
+
+# Fine-tuning parameters
+fine_tune_params:
+  epochs: 3
+  learning_rate: 0.00002
+  batch_size: 8
+  lora_rank: 16
+  lora_alpha: 32
+
+# Inference parameters
+eval_params:
+  temperature: 0.0
+  max_tokens: 256
+
+# Metrics configuration
+metrics:
+  exact_match: true
+  json_valid_rate: true
+  length_stats: true
+  contains_required_fields: false
+
+# Advanced settings
+concurrency: 5
+enable_bootstrap: true
+bootstrap_samples: 1000

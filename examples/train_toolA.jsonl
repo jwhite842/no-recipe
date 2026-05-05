@@ -1,0 +1,10 @@
+{"input": "What is 5 + 3?", "output": "8"}
+{"input": "What is the capital of Germany?", "output": "Berlin"}
+{"input": "Calculate 7 times 8.", "output": "56"}
+{"input": "What is the chemical symbol for water?", "output": "H2O"}
+{"input": "Who painted the Mona Lisa?", "output": "Leonardo da Vinci"}
+{"input": "What is 25% of 80?", "output": "20"}
+{"input": "What is the largest ocean?", "output": "Pacific Ocean"}
+{"input": "Solve: 2x = 10. What is x?", "output": "5"}
+{"input": "What year did the first airplane fly?", "output": "1903"}
+{"input": "What is the square of 9?", "output": "81"}
